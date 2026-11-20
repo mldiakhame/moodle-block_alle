@@ -1,5 +1,11 @@
 # Changes
 
+## 1.0.1 (2026-11-20)
+
+- Course backup and restore: the course prompt and, with user data, the
+  learners' recent exchanges now follow the course. Course documents stay in
+  Weaviate and must be uploaded again after a restore or a duplication.
+
 ## 1.0.0 (2026-11-07)
 
 First release under the name ALL-E (`block_alle`). It replaces the

@@ -25,8 +25,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'block_alle';
-$plugin->version = 2026110700;
-$plugin->release = '1.0.0';
+$plugin->version = 2026112000;
+$plugin->release = '1.0.1';
 $plugin->requires = 2024100700; // Moodle 4.5.
 $plugin->supported = [405, 502];
 $plugin->maturity = MATURITY_BETA;

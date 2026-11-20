@@ -138,6 +138,16 @@ service once and reports what answered. Calls to AI providers may be charged.
   </tr>
 </table>
 
+## Backup and restore
+
+A course backup includes the course prompt and, when user data is included,
+the recent exchanges of each learner. Restoring into a course that already has
+an ALL-E block keeps that course's own prompt and exchanges.
+
+The course documents live in Weaviate, outside Moodle, so they are not part of
+the backup: after restoring or duplicating a course, upload its documents again
+from the block.
+
 ## Capabilities
 
 | Capability | Default roles | Allows |
