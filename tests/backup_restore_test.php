@@ -14,7 +14,6 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-
 namespace block_alle;
 
 use backup;
@@ -80,8 +79,14 @@ final class backup_restore_test extends \advanced_testcase {
     protected function backup_and_restore(bool $users): int {
         global $CFG, $USER;
 
-        $bc = new backup_controller(backup::TYPE_1COURSE, $this->course->id, backup::FORMAT_MOODLE,
-            backup::INTERACTIVE_NO, backup::MODE_GENERAL, $USER->id);
+        $bc = new backup_controller(
+            backup::TYPE_1COURSE,
+            $this->course->id,
+            backup::FORMAT_MOODLE,
+            backup::INTERACTIVE_NO,
+            backup::MODE_GENERAL,
+            $USER->id
+        );
         $bc->get_plan()->get_setting('users')->set_status(backup_setting::NOT_LOCKED);
         $bc->get_plan()->get_setting('users')->set_value($users);
         $backupid = $bc->get_backupid();
@@ -91,8 +96,14 @@ final class backup_restore_test extends \advanced_testcase {
         $bc->destroy();
 
         $newid = restore_dbops::create_new_course('Restored', 'RESTORED' . (int) $users, $this->course->category);
-        $rc = new restore_controller($backupid, $newid, backup::INTERACTIVE_NO, backup::MODE_GENERAL, $USER->id,
-            backup::TARGET_NEW_COURSE);
+        $rc = new restore_controller(
+            $backupid,
+            $newid,
+            backup::INTERACTIVE_NO,
+            backup::MODE_GENERAL,
+            $USER->id,
+            backup::TARGET_NEW_COURSE
+        );
         $rc->get_plan()->get_setting('users')->set_value($users);
         $this->assertTrue($rc->execute_precheck());
         $rc->execute_plan();
